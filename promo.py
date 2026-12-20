@@ -41,7 +41,7 @@ MAKS_ARTIKEL_KATALOG = 5       # Berapa artikel yang MASIH BERLAKU yang dibaca
 MAKS_KANDIDAT_ARTIKEL = 12     # Berapa artikel diperiksa tanggalnya untuk mencari yang berlaku
 MAKS_UMUR_TANPA_PERIODE = 7    # Artikel tanpa periode: dilewati jika terbit lebih dari N hari lalu
 UMUR_SALAH_KETIK = 3           # Periode tampak lewat tapi artikel terbit <= N hari lalu -> dianggap salah ketik
-TOKO_DIKECUALIKAN = ["hero", "familymart", "family mart"]  # Artikel toko ini dilewati (tidak ada di kotamu)
+TOKO_DIKECUALIKAN = ["hero", "familymart", "Hypermart", "Pasar swalayan", "Mitra Diskon Swalayan", "GUARDIAN", "family mart"]  # Artikel toko ini dilewati (tidak ada di kotamu)
 MAKS_GAMBAR_PER_ARTIKEL = 12   # Berapa halaman brosur yang dibaca per artikel
 JEDA_ANTAR_GAMBAR = 2          # Detik jeda antar panggilan Gemini
 MAKS_COBA_GEMINI = 3           # Berapa putaran semua model dicoba jika server sibuk
