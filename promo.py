@@ -286,6 +286,9 @@ def cek_yogya() -> dict:
             page.goto(BASE_URL_YOGYA, wait_until="domcontentloaded", timeout=60000)
             page.wait_for_timeout(5000)
 
+            print("   Judul halaman:", page.title())
+            print("   Cuplikan teks:", page.locator("body").inner_text()[:200].replace("\n", " "))
+
             lihat_semua_el = page.locator("a[href*='flash-sale']").first
             if lihat_semua_el.count() == 0:
                 browser.close()
