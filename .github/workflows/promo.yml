@@ -1,0 +1,52 @@
+name: Rekap Promo WA
+
+on:
+  schedule:
+    # Cron GitHub memakai UTC. WIB = UTC+7
+    - cron: "0 0 * * *"   # 07:00 WIB
+    - cron: "0 5 * * *"   # 12:00 WIB
+  workflow_dispatch:       # tombol "Run workflow" untuk uji manual
+    inputs:
+      kirim_wa:
+        description: "Kirim ke WhatsApp? (false = hanya uji, tidak kirim)"
+        type: boolean
+        default: false
+
+jobs:
+  rekap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Pasang library
+        run: pip install -r requirements.txt
+
+      - name: Pasang browser Playwright
+        run: python -m playwright install --with-deps chromium
+
+      - name: Jalankan rekap promo
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FONNTE_TOKEN: ${{ secrets.FONNTE_TOKEN }}
+          TARGET_WA: ${{ secrets.TARGET_WA }}
+          # jadwal otomatis selalu kirim; run manual hanya kirim jika kotaknya dicentang
+          KIRIM_WA: ${{ github.event_name == 'schedule' || inputs.kirim_wa }}
+          PYTHONUNBUFFERED: "1"
+        run: python promo.py
+
+      - name: Simpan daftar lengkap (bisa diunduh)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: hasil-promo
+          path: |
+            hasil_wa.txt
+            hasil_lengkap.txt
+          if-no-files-found: ignore
+          retention-days: 7
