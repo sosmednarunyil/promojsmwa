@@ -285,7 +285,7 @@ def cek_yogya() -> dict:
                 locale="id-ID",
                 timezone_id="Asia/Jakarta",
             )
-            page = context.new_page()
+           page = context.new_page()
 
             print("1. Membuka halaman utama Yogya Online...")
             page.goto(BASE_URL_YOGYA, wait_until="domcontentloaded", timeout=60000)
