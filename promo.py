@@ -279,26 +279,41 @@ def cek_yogya() -> dict:
 
     try:
         with sync_playwright() as p:
-           browser = p.chromium.launch(headless=True)
-           context = browser.new_context(
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(
                 user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
                 locale="id-ID",
                 timezone_id="Asia/Jakarta",
             )
-           page = context.new_page()
+            page = context.new_page()
 
             print("1. Membuka halaman utama Yogya Online...")
             page.goto(BASE_URL_YOGYA, wait_until="domcontentloaded", timeout=60000)
             page.wait_for_timeout(5000)
 
-            print("   Judul halaman:", page.title())
-            print("   Cuplikan teks:", page.locator("body").inner_text()[:200].replace("\n", " "))
+            judul_hal = page.title()
+            cuplikan = page.locator("body").inner_text()[:200].replace("\n", " ")
+            print("   Judul halaman:", judul_hal)
+            print("   Cuplikan teks:", cuplikan)
+
+            if "403" in judul_hal or "Forbidden" in judul_hal or "Akses Ditolak" in judul_hal:
+                browser.close()
+                return {
+                    "judul": "YOGYA ONLINE",
+                    "link": BASE_URL_YOGYA,
+                    "items": [],
+                    "catatan": "Akses diblokir oleh Yogya Online (403 Forbidden dari server GitHub/IP luar negeri).",
+                }
 
             lihat_semua_el = page.locator("a[href*='flash-sale']").first
             if lihat_semua_el.count() == 0:
                 browser.close()
-                return {"judul": "YOGYA ONLINE", "link": BASE_URL_YOGYA, "items": [],
-                        "catatan": "Tidak ada sesi Flash Sale aktif saat ini."}
+                return {
+                    "judul": "YOGYA ONLINE",
+                    "link": BASE_URL_YOGYA,
+                    "items": [],
+                    "catatan": "Tidak ada sesi Flash Sale aktif saat ini.",
+                }
 
             url_promo = lihat_semua_el.get_attribute("href")
             if url_promo.startswith("/"):
