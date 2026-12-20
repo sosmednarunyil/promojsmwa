@@ -279,8 +279,13 @@ def cek_yogya() -> dict:
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
-            page = browser.new_page()
+           browser = p.chromium.launch(headless=True)
+            context = browser.new_context(
+                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                locale="id-ID",
+                timezone_id="Asia/Jakarta",
+            )
+            page = context.new_page()
 
             print("1. Membuka halaman utama Yogya Online...")
             page.goto(BASE_URL_YOGYA, wait_until="domcontentloaded", timeout=60000)
